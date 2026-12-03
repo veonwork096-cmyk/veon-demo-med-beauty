@@ -1,0 +1,36 @@
+---
+// Phone-only call bar (< 768 px): one tap to call from anywhere. Shows once the first screen is gone,
+// steps aside while the contacts block or the footer is on screen (home.ts). Without scripts it simply stays.
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone } from "../data/clinic";
+---
+<div class="callbar" data-callbar data-rec="W-R003,SEO-R009,MA-R003,G-R001">
+  <a class="callbar__call" href={`tel:${mainPhone.tel}`}><PhoneIcon size={22} /><span class="callbar__label"><span>Зателефонувати</span> <span class="callbar__num nums">{mainPhone.display}</span></span></a>
+  <a class="callbar__more" href="#kontakty">Інші номери</a>
+</div>
+
+<style>
+  .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav);
+    display: flex; align-items: stretch; background: var(--color-signal); color: var(--color-signal-ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .callbar a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 56px; color: inherit; text-decoration: none; font-weight: var(--weight-strong); white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out); }
+  .callbar__call { flex: 1; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); min-width: 0; }
+  .callbar__label { display: grid; line-height: 1.2; }
+  .callbar__num { font-weight: var(--weight-regular); font-size: var(--text-caption); }
+  .callbar__more { padding: 0 var(--space-md); border-left: 1px solid var(--color-signal-hover); font-weight: var(--weight-regular); text-decoration: underline; text-underline-offset: 0.2em; }
+  .callbar a:hover { background: var(--color-signal-hover); }
+  .callbar a:active { background: var(--color-signal-hover); opacity: .9; }
+  .callbar :focus-visible { outline: 2px solid var(--color-signal-ink); outline-offset: -4px; }
+
+  /* Effect 4: with scripts the bar waits below the edge and slides in (transform only). */
+  :global(.js) .callbar { transform: translateY(110%); transition: transform var(--dur-short) var(--ease-out); }
+  :global(.js) .callbar.is-shown { transform: translateY(0); }
+  @media (min-width: 768px) {
+    .callbar { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .callbar { transition: none; }
+  }
+</style>

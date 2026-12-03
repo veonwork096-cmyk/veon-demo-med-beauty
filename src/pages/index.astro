@@ -1,0 +1,76 @@
+---
+// Homepage of Клініка «МЕД-Б'ЮТІ» from design/concept.md (veon-concept: h1, sections holovna, napriamy, likari, tsiny, kontakty).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Doctors from "../components/Doctors.astro";
+import Prices from "../components/Prices.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import "../styles/ui.css";
+import { clinic, doctors, leadDoctor } from "../data/clinic";
+
+const h1 = "Стоматологія, косметологія і щелепно-лицева хірургія на Лобановського";
+const title = "МЕД-Б’ЮТІ — стоматологія, косметологія, хірургія, Київ";
+const description =
+  "Стоматологія, косметологія і щелепно-лицева хірургія на просп. Валерія Лобановського, 17. Консультація стоматолога 250 грн. Запис: (044) 273-34-33.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MedicalClinic", "Dentist"],
+      "@id": "#clinic",
+      name: clinic.name,
+      alternateName: "МЕД-Б'ЮТІ",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${clinic.street} (${clinic.building}, ${clinic.floor}, ${clinic.wing})`,
+        addressLocality: clinic.city,
+        addressCountry: "UA",
+      },
+      telephone: clinic.phones.map((p) => p.tel),
+      email: clinic.email,
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "19:00" },
+      ],
+      medicalSpecialty: ["Dentistry", "Dermatology", "PlasticSurgery"],
+      availableService: [
+        { "@type": "MedicalProcedure", name: "Дентальна імплантація" },
+        { "@type": "MedicalProcedure", name: "Ортогнатична хірургія" },
+        { "@type": "MedicalProcedure", name: "Лікування карієсу ICON" },
+      ],
+    },
+    {
+      "@type": "Physician",
+      name: leadDoctor.name,
+      description: `${leadDoctor.role}. ${leadDoctor.rank}.`,
+      medicalSpecialty: ["PlasticSurgery", "Dentistry"],
+      parentOrganization: { "@id": "#clinic" },
+    },
+    ...doctors.map((d) => ({
+      "@type": "Physician",
+      name: d.name,
+      description: d.role,
+      medicalSpecialty: d.direction.startsWith("Космет") ? "Dermatology" : "Dentistry",
+      parentOrganization: { "@id": "#clinic" },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R004" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Directions />
+  <Doctors />
+  <Prices />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script src="../scripts/home.ts"></script>

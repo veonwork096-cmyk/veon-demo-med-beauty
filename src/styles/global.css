@@ -1,0 +1,45 @@
+/* Technical base (VEON demo-base) tuned to the client tokens: reset, accessibility, layout helpers. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--color-ink-2) var(--color-well); }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--color-field);
+}
+::selection { background: var(--color-field); color: var(--color-on-field); }
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
+p { text-wrap: pretty; margin: 0; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-field); outline-offset: 2px; }
+.skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius); }
+.skip-link:focus { top: var(--space-md); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nums { font-variant-numeric: tabular-nums lining-nums; }
+/* One reveal per page (src/scripts/reveal.ts): hidden only once scripting runs (.js on <html>). */
+[data-reveal] { transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(var(--reveal-rise, 8px)); }
+/* Anchor targets stay visible under the sticky header. */
+[id] { scroll-margin-top: var(--header-h, 0px); }
+/* FutureLink: an inactive item for a page that is not built yet. The note waits on hover, shows at once on focus. */
+.future-link { position: relative; display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; cursor: default; color: var(--color-ink-2); text-decoration: underline dotted var(--color-rule); text-underline-offset: 0.2em; }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; top: calc(100% + var(--space-2xs)); white-space: nowrap; padding: var(--space-xs) var(--space-sm); font-size: var(--text-caption); line-height: 1.2; font-weight: var(--weight-regular); text-decoration: none; background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius); opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); z-index: var(--z-tooltip); }
+.future-link:hover .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 800ms; }
+.future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .future-link__note[aria-hidden="true"] { transform: none; }
+}

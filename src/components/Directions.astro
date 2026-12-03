@@ -1,0 +1,121 @@
+---
+// «Що ми лікуємо»: an index of the three directions. Desktop: the names set large on the left act as tabs,
+// the open direction's services, doctors and price sit on the right. Phone: disclosure items, the first one open.
+// Without scripts every panel is shown in order.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { directions, mainPhone } from "../data/clinic";
+
+const NOTE = "Розділ у розробці";
+---
+<Section id="napriamy" class="dirs" rec="W-R005,W-R009">
+  <div class="container">
+    <div class="section-head">
+      <h2>Що ми лікуємо</h2>
+      <p>Три напрями під одним дахом. У кожного свої лікарі, а записує одна реєстратура.</p>
+    </div>
+    <div class="index" data-index>
+      <span class="index__bar" aria-hidden="true" data-index-bar></span>
+      {directions.map((d, i) => {
+        return (
+          <>
+            <h3 class="index__head" style={`--row:${i + 1}`}>
+              <button class="index__tab" type="button" id={`tab-${d.id}`} aria-expanded="true" aria-controls={`dir-${d.id}`} data-index-tab>
+                <span class="index__name">{d.title}</span>
+              </button>
+            </h3>
+            <div class="index__panel" id={`dir-${d.id}`} role="region" aria-labelledby={`tab-${d.id}`} data-index-panel>
+              <div class="index__parts">
+                {d.parts.map((p) => (
+                  <div class="part">
+                    {p.title && <h4 class="part__title">{p.title}</h4>}
+                    <ul class="part__services">
+                      {p.services.map((s) => <li>{s}</li>)}
+                    </ul>
+                    <dl class="part__meta">
+                      <div>
+                        <dt>Хто веде</dt>
+                        <dd>{p.leads.map((n, j) => <>{j > 0 && ", "}<a class="text-link" href="#likari">{n}</a></>)}</dd>
+                      </div>
+                      <div>
+                        <dt>Вартість</dt>
+                        <dd class="nums">{p.price}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              <div class="index__actions">
+                <a class="btn btn--outline" href={`tel:${mainPhone.tel}`} data-rec="W-R002,SEO-R009">Записатися</a>
+                <FutureLink note={NOTE}>Окрема сторінка напряму</FutureLink>
+              </div>
+            </div>
+          </>
+        );
+      })}
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.dirs) { padding-block: var(--space-2xl); }
+  .index { position: relative; display: grid; }
+  .index__bar { display: none; }
+  .index__head { margin: 0; border-top: 1px solid var(--color-rule); }
+  .index__tab {
+    display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: var(--space-md);
+    min-height: 64px; padding: var(--space-md) 0; border: 0; background: none; color: var(--color-ink);
+    font: inherit; text-align: left; cursor: pointer;
+  }
+  .index__name { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-index); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .index__tab:hover .index__name { color: var(--color-field); }
+  .index__tab:active .index__name { color: var(--color-ink-2); }
+  .index__tab:disabled { opacity: .55; cursor: not-allowed; }
+  /* Phone disclosure: a chevron says the direction opens and turns up when it is open (hidden on desktop, where the names are tabs). */
+  :global(.js) .index__tab { align-items: center; }
+  :global(.js) .index__tab::after {
+    content: ""; flex-shrink: 0; width: 12px; height: 12px; margin: 0 var(--space-xs) var(--space-xs) 0;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform var(--dur-short) var(--ease-out);
+  }
+  :global(.js) .index__tab[aria-expanded="true"]::after { transform: translateY(var(--space-xs)) rotate(-135deg); }
+  .index__panel { padding-bottom: var(--space-xl); }
+  .index__parts { display: grid; gap: var(--space-xl); }
+  .part { display: grid; gap: var(--space-md); }
+  .part__title { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); line-height: 1.2; }
+  .part__services { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gutter); }
+  .part__services li { padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+  .part__meta { display: grid; gap: var(--space-sm); }
+  .part__meta div { display: grid; gap: var(--space-2xs); }
+  .part__meta dt { font-size: var(--text-caption); color: var(--color-ink-2); }
+  .part__meta dd { font-weight: var(--weight-strong); }
+  .index__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
+
+  /* With scripts: closed panels are hidden; a panel that opens fades in (effect 2, opacity only). */
+  :global(.js) .index__panel[hidden] { display: none; }
+  :global(.js) .index__panel.is-entering { animation: dir-fade var(--dur-short) var(--ease-in-out); }
+  @keyframes dir-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 640px) {
+    .part__services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    :global(.dirs) { padding-block: var(--space-3xl); }
+    :global(.js) .index__tab::after { display: none; }
+    :global(.js) .index { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: calc(var(--gutter) * 3); align-items: start; }
+    :global(.js) .index__head { grid-column: 1; grid-row: var(--row); border-top: 0; border-left: 1px solid var(--color-rule); }
+    :global(.js) .index__tab { padding: var(--space-md) 0 var(--space-md) var(--space-lg); min-height: 88px; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-2xs); }
+    :global(.js) .index__tab[aria-expanded="false"] .index__name { color: var(--color-ink-2); }
+    :global(.js) .index__tab[aria-expanded="false"]:hover .index__name { color: var(--color-field); }
+    :global(.js) .index__panel { grid-column: 2; grid-row: 1 / -1; padding-bottom: 0; }
+    :global(.js) .index__bar {
+      display: block; position: absolute; left: 0; top: 0; width: 3px; height: 100px; background: var(--color-field);
+      transform-origin: top left; transform: translateY(var(--bar-y, 0px)) scaleY(var(--bar-s, 0.88));
+      transition: transform var(--dur-short) var(--ease-in-out); z-index: var(--z-raised);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .index__panel.is-entering { animation: none; }
+    :global(.js) .index__bar { transition: none; }
+  }
+</style>

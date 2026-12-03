@@ -1,0 +1,83 @@
+/* Hallmark · shape: seam-hero + index + register · genre: modern-minimal · theme: custom · job: book · idea: "Сторінка — це реєстратура МЕД-Б'ЮТІ: синім написано, хто і що лікує, а номер завжди на виду" · vibe: "точна, спокійна, клінічна, тепла до пацієнта"
+ * paper: #F5F7FA · accent: #C4161C · display: Geologica · body: Golos Text · hero: синє поле з H1 над паперовою стійкою з номером і кнопкою дзвінка · nav: one line, sticky, number always visible · footer: paper, three columns · imagery: client photos (doctors, logo) · signature: номер (044) 273-34-33 як заголовок; червоний лише для дзвінка
+ * axes: light/geometric-sans/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, a clinic page argues little by nature; the hero answers the phone question first and puts the number where competitors put a slogan */
+/* Hallmark · waive 39b · button.index__tab in #napriamy holds a direction name at --text-index · the three clinic directions are the tabs themselves; the concept sets the names large as the index of the page */
+/* Hallmark · answered finish · REFLEX 23 came from --color-accent aliased to the blue field; the accent is now the call red (#C4161C), the field keeps its own token --color-field; directions on the phone got an open/closed mark; desktop gap hero to directions set to the concept's 96px */
+/* Hallmark · dismissed 28a · the doctors' portraits and the footer logo sit far below the first screen; the LCP is the hero H1 text, so lazy loading is right */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). Media-query breakpoints: 768px (tablet), 1024px (desktop), 1440px (wide). */
+:root {
+  /* Colour roles (concept §8 «Дизайн-система для FULL») */
+  --color-paper: #F5F7FA;
+  --color-well: #E8EEF4;
+  --color-rule: #BFD0E0;
+  --color-ink: #0C2B48;
+  --color-ink-2: #4A5F74;
+  --color-field: #0E4C80;
+  --color-on-field: #F5F7FA;
+  --color-on-field-2: #9CC3E6;
+  --color-signal: #C4161C;
+  --color-signal-ink: #F5F7FA;
+  --color-signal-hover: color-mix(in srgb, var(--color-signal) 84%, var(--color-ink));
+  --color-ink-hover: color-mix(in srgb, var(--color-paper) 88%, var(--color-field));
+  --color-field-hover: color-mix(in srgb, var(--color-on-field) 14%, var(--color-field));
+
+  /* Base aliases used by the technical layer (global.css) */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-signal); /* the accent is the call red only; the blue is the field (posture: committed), not an accent */
+
+  /* Type */
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --text-caption: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-title: 1.375rem;
+  --text-index: clamp(1.75rem, 1rem + 2.2vw, 2.5rem);
+  --text-section: clamp(1.75rem, 1rem + 2.4vw, 2.75rem);
+  --text-display: clamp(2.125rem, 1.3rem + 3.6vw, 4.5rem);
+  --text-number: clamp(1.5rem, 11.5vw - 0.25rem, 6rem);
+
+  /* Space scale 4/8 */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+  --space: clamp(1.25rem, 5vw, 5rem);
+  --gutter: var(--space-lg);
+  --container: 1280px;
+  --measure: 65ch;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-photo: 4px;
+  --border-control: 1.5px;
+  --control-h: 3.25rem;
+  --header-h: 4rem;
+
+  /* Layers */
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-tooltip: 600;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur: 500ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 4.5rem; }
+}

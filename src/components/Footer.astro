@@ -1,0 +1,67 @@
+---
+// Paper footer in three columns: the clinic and its contacts, hours, pages of the full site (FutureLink).
+// No social links (the old ones lead to another business or a deleted profile — W-R004).
+import FutureLink from "./FutureLink.astro";
+import { clinic } from "../data/clinic";
+
+const NOTE = "Розділ у розробці";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-footer data-rec="W-R004,S-R004,MA-R004">
+  <div class="container site-footer__in">
+    <div class="site-footer__col">
+      <a class="site-footer__brand" href="#top">
+        <img src="/img/logo-med-beauty.webp" width="42" height="44" alt="" loading="lazy" />
+        <span>{clinic.name}</span>
+      </a>
+      <p class="site-footer__text">{clinic.city}, {clinic.street}<br />{clinic.building}, {clinic.floor}, {clinic.wing}</p>
+      <ul class="site-footer__list" data-rec="W-R002,SEO-R009">
+        {clinic.phones.map((p) => <li><a class="nums" href={`tel:${p.tel}`}>{p.display}</a></li>)}
+        <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__head">Години роботи</h2>
+      <ul class="site-footer__list site-footer__list--plain">
+        {clinic.hours.slice(0, 2).map((h) => <li><span>{h.short}</span> <span class="nums">{h.time}</span></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__head">Скоро на сайті</h2>
+      <ul class="site-footer__list">
+        <li><FutureLink note={NOTE}>Онлайн-запис</FutureLink></li>
+        <li><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={NOTE}><span lang="ru">Русская версия</span></FutureLink></li>
+        <li><FutureLink note={NOTE}><span lang="en">English</span></FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© {year} {clinic.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-paper); color: var(--color-ink); padding-block: var(--space-2xl) var(--space-xl); }
+  .site-footer__in { display: grid; gap: var(--space-xl); }
+  .site-footer__col { display: grid; gap: var(--space-md); align-content: start; }
+  .site-footer__brand { display: inline-flex; align-items: center; gap: var(--space-sm); font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); text-decoration: none; min-height: 44px; }
+  .site-footer__brand img { width: 42px; height: 44px; flex-shrink: 0; }
+  .site-footer__brand:hover { color: var(--color-field); }
+  .site-footer__text { color: var(--color-ink-2); }
+  .site-footer__head { font-family: var(--font-body); font-weight: var(--weight-strong); font-size: var(--text-body); }
+  .site-footer__list { list-style: none; display: grid; gap: var(--space-2xs); }
+  .site-footer__list a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; }
+  .site-footer__list a:hover { color: var(--color-field); text-decoration-color: currentColor; }
+  .site-footer__list a:active { color: var(--color-ink-2); }
+  .site-footer__list--plain li { display: grid; grid-template-columns: 3.5rem auto; column-gap: var(--space-md); justify-content: start; color: var(--color-ink-2); }
+  .site-footer__list--plain li span:first-child { color: var(--color-ink); }
+  .site-footer__base { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-caption); }
+  @media (min-width: 768px) {
+    .site-footer__in { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); column-gap: var(--gutter); }
+  }
+  /* Room for the call bar on phones without scripts (it stays on screen there). */
+  @media (max-width: 767px) {
+    :global(html:not(.js)) .site-footer { padding-bottom: calc(var(--space-xl) + 4.5rem); }
+  }
+</style>

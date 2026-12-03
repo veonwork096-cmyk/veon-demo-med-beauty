@@ -1,0 +1,121 @@
+---
+// Sticky one-line header: logo, four anchors by patient task, the main number and «Записатися».
+// On the blue hero field it uses paper type; past the field it turns to paper (home.ts). Phone: logo, call icon, «Меню».
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic, mainPhone } from "../data/clinic";
+
+const links = [
+  { href: "#napriamy", label: "Напрями" },
+  { href: "#likari", label: "Лікарі" },
+  { href: "#tsiny", label: "Ціни" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header on-field" data-header data-state="field">
+  <div class="container site-header__row">
+    <a class="brand" href="#top">
+      <img class="brand__logo" src="/img/logo-med-beauty.webp" width="42" height="44" alt="" />
+      <span class="brand__name">{clinic.short}<span class="brand__sub">клініка в Києві</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="W-R005,W-R004">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="site-header__phone nums" href={`tel:${mainPhone.tel}`} data-rec="W-R002,SEO-R009">{mainPhone.display}</a>
+    <a class="btn btn--on-field site-header__book" href={`tel:${mainPhone.tel}`} data-rec="W-R003,SEO-R009">Записатися</a>
+    <a class="site-header__call" href={`tel:${mainPhone.tel}`} aria-label={`Зателефонувати ${mainPhone.display}`} data-rec="W-R003,SEO-R009"><PhoneIcon size={22} /></a>
+    <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-open>Меню</button>
+  </div>
+  <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+    <div class="container menu-panel__in">
+      <div class="menu-panel__top">
+        <span class="brand__name">{clinic.short}</span>
+        <button class="menu-panel__close" type="button" data-menu-close>Закрити</button>
+      </div>
+      <nav aria-label="Розділи сторінки, меню">
+        <ul class="menu-panel__links">
+          {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="menu-panel__phones" data-rec="W-R002">
+        {clinic.phones.map((p) => <li><a class="nums" href={`tel:${p.tel}`}>{p.display}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: var(--z-sticky-nav);
+    background: var(--color-field); color: var(--color-on-field);
+    border-bottom: 1px solid var(--color-field);
+  }
+  .site-header[data-state="paper"] { background: var(--color-paper); color: var(--color-ink); border-bottom-color: var(--color-rule); }
+  .site-header[data-state="paper"] :focus-visible { outline-color: var(--color-field); }
+  .site-header__row { display: flex; align-items: center; gap: var(--space-md); min-height: var(--header-h); }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; margin-right: auto; min-height: 44px; }
+  .brand__logo { width: 42px; height: 44px; flex-shrink: 0; border-radius: 50%; background: var(--color-paper); }
+  .brand__name { display: grid; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand__sub { font-family: var(--font-body); font-weight: var(--weight-regular); font-size: var(--text-caption); letter-spacing: 0; margin-top: var(--space-2xs); color: var(--color-on-field-2); }
+  .site-header[data-state="paper"] .brand__sub { color: var(--color-ink-2); }
+  .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: var(--weight-strong); white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .site-nav a:hover { text-decoration-line: underline; }
+  .site-nav a:active { opacity: .8; }
+  .site-header__phone { display: none; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; }
+  .site-header__phone:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .site-header__book { display: none; }
+  .site-header[data-state="paper"] .site-header__book { border-color: var(--color-field); color: var(--color-field); }
+  .site-header[data-state="paper"] .site-header__book:hover { background: var(--color-ink-hover); }
+  .site-header__call, .site-header__menu {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 48px;
+    border-radius: var(--radius); border: var(--border-control) solid currentColor; background: transparent; color: inherit;
+    font: inherit; font-weight: var(--weight-strong); cursor: pointer; text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .site-header__menu { padding: 0 var(--space-md); display: none; }
+  .site-header__call:hover, .site-header__menu:hover { background: var(--color-field-hover); }
+  .site-header[data-state="paper"] .site-header__call:hover, .site-header[data-state="paper"] .site-header__menu:hover { background: var(--color-ink-hover); }
+  .site-header__call:active, .site-header__menu:active { transform: scale(.98); }
+  .site-header__menu:disabled { opacity: .55; cursor: not-allowed; }
+
+  /* Phone without scripts: the four anchors sit on a second row. With scripts they move into the menu panel. */
+  .site-nav { order: 5; flex-basis: 100%; padding-bottom: var(--space-xs); }
+  .site-header__row { flex-wrap: wrap; }
+  :global(.js) .site-nav { display: none; }
+  :global(.js) .site-header__menu { display: inline-flex; }
+  @media (max-width: 1023px) {
+    :global(.js) .site-header__row { flex-wrap: nowrap; gap: var(--space-sm); }
+  }
+  @media (max-width: 419px) {
+    .brand__sub { display: none; }
+    .site-header__row .brand__name { font-size: var(--text-body); }
+    .site-header__menu { padding: 0 var(--space-sm); }
+  }
+
+  .menu-panel { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--color-paper); color: var(--color-ink); overflow-y: auto; }
+  .menu-panel :focus-visible { outline-color: var(--color-field); }
+  .menu-panel__in { display: grid; gap: var(--space-xl); padding-bottom: var(--space-2xl); }
+  .menu-panel__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); border-bottom: 1px solid var(--color-rule); }
+  .menu-panel__close { min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius); border: var(--border-control) solid var(--color-field); background: transparent; color: var(--color-field); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+  .menu-panel__close:hover { background: var(--color-ink-hover); }
+  .menu-panel__close:active { transform: scale(.98); }
+  .menu-panel__links, .menu-panel__phones { list-style: none; display: grid; gap: var(--space-2xs); }
+  .menu-panel__links a { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-index); text-decoration: none; letter-spacing: -0.02em; }
+  .menu-panel__links a:hover { color: var(--color-field); }
+  .menu-panel__phones { border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
+  .menu-panel__phones a { display: flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); color: var(--color-field); text-decoration: none; }
+
+  @media (min-width: 1024px) {
+    .site-header__row { flex-wrap: nowrap; gap: var(--space-xl); }
+    .brand { margin-right: 0; }
+    .site-nav, :global(.js) .site-nav { display: block; order: 0; flex-basis: auto; padding-bottom: 0; margin-right: auto; }
+    .site-header__phone { display: inline-flex; }
+    .site-header__book { display: inline-flex; }
+    .site-header__call, :global(.js) .site-header__menu { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__call:active, .site-header__menu:active, .menu-panel__close:active { transform: none; }
+  }
+</style>

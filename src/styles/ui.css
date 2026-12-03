@@ -1,0 +1,32 @@
+/* Shared controls of the clinic page: buttons, phone links, section heads. Values only from tokens.css. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: var(--control-h); padding: 0 var(--space-lg);
+  border-radius: var(--radius); border: var(--border-control) solid transparent;
+  font-family: var(--font-body); font-size: var(--text-body); font-weight: var(--weight-strong); line-height: 1.1;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn--signal { background: var(--color-signal); color: var(--color-signal-ink); }
+.btn--signal:hover { background: var(--color-signal-hover); }
+.btn--outline { border-color: var(--color-field); color: var(--color-field); background: transparent; }
+.btn--outline:hover { background: var(--color-ink-hover); }
+.btn--on-field { border-color: var(--color-on-field); color: var(--color-on-field); background: transparent; }
+.btn--on-field:hover { background: var(--color-field-hover); }
+.on-field :focus-visible { outline-color: var(--color-on-field); }
+.text-link { color: var(--color-field); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color var(--dur-micro) var(--ease-out); }
+.text-link:hover { color: var(--color-ink); text-decoration-thickness: 2px; }
+.text-link:active { color: var(--color-ink-2); }
+.on-field .text-link { color: var(--color-on-field); }
+.on-field .text-link:hover { color: var(--color-on-field-2); }
+.section-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+.section-head h2 { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; max-width: 24ch; }
+.section-head p { color: var(--color-ink-2); max-width: 52ch; }
+@media (min-width: 1024px) {
+  .section-head { margin-bottom: var(--space-2xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}

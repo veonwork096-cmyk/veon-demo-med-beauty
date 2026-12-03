@@ -1,0 +1,99 @@
+---
+// «Хто вас прийматиме»: the leading surgeon large, with her qualification as real figures, then four doctors.
+// Photos: the clinic's own portraits (doctors' pages of the client site), cropped 4:5, WebP with srcset.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { doctors, leadDoctor, mainPhone, srcset } from "../data/clinic";
+---
+<Section id="likari" class="docs" rec="W-R009">
+  <div class="container">
+    <div class="section-head">
+      <h2>Хто вас прийматиме</h2>
+      <p>Провідний хірург клініки і четверо лікарів стоматології та косметології.</p>
+    </div>
+
+    <article class="lead">
+      <figure class="lead__photo">
+        <img
+          src={`${leadDoctor.photo.base}-640.webp`}
+          srcset={srcset(leadDoctor.photo.base, leadDoctor.photo.widths)}
+          sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 100vw"
+          width="640" height="800" loading="lazy" decoding="async"
+          alt={`${leadDoctor.name}, щелепно-лицевий хірург`}
+        />
+      </figure>
+      <div class="lead__body">
+        <h3 class="lead__name">{leadDoctor.name}</h3>
+        <p class="lead__role">{leadDoctor.role}. {leadDoctor.rank}.</p>
+        <dl class="lead__facts">
+          {leadDoctor.facts.map((f) => (
+            <div class="fact">
+              <dt class="fact__label">{f.label}</dt>
+              <dd class="fact__value nums">{f.unit === "з" ? <><span class="fact__unit">з</span>&nbsp;{f.value}</> : <>{f.value}{f.unit && <span class="fact__unit">&nbsp;{f.unit}</span>}</>}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn btn--outline lead__btn" href={`tel:${mainPhone.tel}`} data-rec="W-R002,SEO-R009">Записатися на консультацію</a>
+      </div>
+    </article>
+
+    <ul class="team">
+      {doctors.map((d, i) => (
+        <li class="doc" data-reveal style={`--reveal-delay:${i * 40}ms`}>
+          <img
+            class="doc__photo"
+            src={`${d.photo.base}-480.webp`}
+            srcset={srcset(d.photo.base, d.photo.widths)}
+            sizes="(min-width: 1024px) 290px, 45vw"
+            width="480" height="600" loading="lazy" decoding="async"
+            alt={d.name}
+          />
+          <h3 class="doc__name">{d.name}</h3>
+          <p class="doc__role">{d.role}</p>
+          <p class="doc__dir">{d.direction}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="docs__more"><FutureLink note="Розділ у розробці">Усі лікарі та їхні сертифікати</FutureLink></p>
+  </div>
+</Section>
+
+<style>
+  :global(.docs) { padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); }
+  .lead { display: grid; gap: var(--space-xl); }
+  .lead__photo { margin: 0; }
+  .lead__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); background: var(--color-well); }
+  .lead__body { display: grid; gap: var(--space-lg); align-content: start; }
+  .lead__name { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-index); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
+  .lead__role { color: var(--color-ink-2); max-width: 46ch; }
+  .lead__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gutter); border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
+  .fact { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); }
+  .fact__value { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-section); line-height: 1; letter-spacing: -0.02em; color: var(--color-field); }
+  .fact__unit { font-size: var(--text-title); letter-spacing: 0; }
+  .fact__label { color: var(--color-ink-2); font-size: var(--text-caption); max-width: 24ch; }
+  .lead__btn { justify-self: start; }
+
+  .team { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); margin-top: var(--space-3xl); }
+  .doc { display: grid; gap: var(--space-xs); align-content: start; }
+  .doc__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); background: var(--color-well); margin-bottom: var(--space-xs); }
+  .doc__name { font-family: var(--font-body); font-weight: var(--weight-strong); font-size: var(--text-body); line-height: 1.3; }
+  .doc__role { font-size: var(--text-caption); color: var(--color-ink-2); }
+  .doc__dir { font-size: var(--text-caption); color: var(--color-field); }
+  .docs__more { margin-top: var(--space-xl); }
+  /* Effect 3 on the phone: no rise, opacity only. */
+  @media (max-width: 767px) {
+    .team { --reveal-rise: 0px; }
+  }
+  @media (min-width: 768px) {
+    .lead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(var(--gutter) * 2); align-items: center; }
+    .lead__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .fact__label { max-width: 16ch; }
+  }
+  @media (min-width: 1024px) {
+    :global(.docs) { padding-block: var(--space-4xl); }
+    .lead { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    .lead__body { gap: var(--space-xl); }
+    .team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+    .doc__name { font-size: var(--text-title); line-height: 1.2; }
+  }
+</style>

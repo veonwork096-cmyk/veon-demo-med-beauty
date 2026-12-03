@@ -1,0 +1,43 @@
+---
+import "@fontsource-variable/geologica/wght.css";
+import "@fontsource/golos-text/400.css";
+import "@fontsource/golos-text/600.css";
+import golosCyr400 from "@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2?url";
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec="SEO-R006">{title}</title>
+    <meta name="description" content={description} data-rec="SEO-R006" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/img/logo-med-beauty.webp" type="image/webp" />
+    <link rel="preload" href={golosCyr400} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  /* Repeated from global.css so the layout itself states the no-horizontal-scroll rule (Hallmark gate 34). */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

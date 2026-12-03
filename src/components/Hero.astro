@@ -1,0 +1,84 @@
+---
+// First screen: a horizontal seam. Above, the blue field says who the clinic is (H1, one sentence).
+// Below, on paper, the «reception desk»: the number set as a headline, the red call button, today's status, the address.
+import Section from "./Section.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic, mainPhone } from "../data/clinic";
+
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+const other = clinic.phones.slice(1);
+---
+<Section id="holovna" class="hero" rec="W-R001,W-R003,SEO-R003">
+  <div class="hero__field on-field" data-hero-field>
+    <div class="container hero__field-in">
+      <h1 class="hero__title" data-rec="SEO-R006">{h1}</h1>
+      <p class="hero__lede">Одна клініка й одна команда лікарів: від професійної чистки зубів до ортогнатичної хірургії.</p>
+    </div>
+  </div>
+  <div class="hero__desk">
+    <div class="container hero__desk-in">
+      <div class="hero__call">
+        <a class="hero__number nums" href={`tel:${mainPhone.tel}`} data-reveal data-rec="W-R002,SEO-R009">{mainPhone.display}</a>
+        <p class="hero__caption" data-reveal style="--reveal-delay:60ms">
+          Запис на прийом за телефоном. Також:
+          {other.map((p, i) => <>{i > 0 && " і "}<a class="text-link nums" href={`tel:${p.tel}`} data-rec="W-R002">{p.display}</a></>)}
+        </p>
+      </div>
+      <div class="hero__aside">
+        <a class="btn btn--signal hero__btn" href={`tel:${mainPhone.tel}`} data-reveal style="--reveal-delay:120ms" data-rec="W-R003,SEO-R009"><PhoneIcon />Зателефонувати</a>
+        <p class="hero__status" role="status" data-status data-reveal style="--reveal-delay:180ms">
+          <span class="hero__status-text" data-status-text>Пн–пт 8:00–20:00, сб 9:00–19:00</span>
+        </p>
+        <p class="hero__address" data-rec="W-R007">
+          {clinic.street}, {clinic.building}, {clinic.floor}, {clinic.wing}.
+          <a class="text-link" href="#kontakty">Як нас знайти</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero__field { background: var(--color-field); color: var(--color-on-field); }
+  .hero__field-in { display: grid; gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); }
+  .hero__title { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-display); line-height: 1.06; letter-spacing: -0.02em; max-width: 20ch; }
+  .hero__lede { color: var(--color-on-field-2); max-width: 52ch; font-size: var(--text-body); }
+  .hero__desk-in { display: grid; gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); }
+  .hero__call { display: grid; gap: var(--space-sm); min-width: 0; }
+  .hero__number {
+    font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-number);
+    line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--color-ink); text-decoration: none;
+    justify-self: start; transition: color var(--dur-micro) var(--ease-out);
+  }
+  .hero__number:hover { color: var(--color-field); }
+  .hero__number:active { color: var(--color-ink-2); }
+  .hero__caption { color: var(--color-ink-2); max-width: 46ch; }
+  .hero__aside { display: grid; gap: var(--space-md); align-content: start; }
+  .hero__btn { width: 100%; }
+  .hero__status { display: flex; align-items: center; gap: var(--space-xs); font-weight: var(--weight-strong); min-height: 1lh; }
+  .hero__status[data-open="true"]::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color-signal); flex-shrink: 0; }
+  .hero__address { color: var(--color-ink-2); max-width: 46ch; }
+
+  @media (min-width: 768px) {
+    .hero__btn { width: auto; justify-self: start; }
+  }
+  @media (min-width: 1024px) {
+    .hero__field-in { padding-block: var(--space-2xl); }
+    .hero__lede { font-size: var(--text-title); line-height: 1.45; }
+    .hero__desk-in { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gutter); align-items: start; padding-block: var(--space-2xl); }
+    .hero__number { font-size: clamp(3rem, 6.2vw, 6rem); }
+    .hero__aside { padding-top: var(--space-xs); }
+    .hero__btn { width: 100%; }
+  }
+  /* Effect 1: the desk settles in (opacity + 8px rise, 60ms steps); the H1 never animates (LCP). */
+  @media (max-width: 767px) {
+    :global(.hero) { --reveal-rise: 6px; }
+    .hero__desk-in { padding-block: var(--space-lg) var(--space-xl); gap: var(--space-md); }
+  }
+  /* Small phones (375x667): the call button must stand whole on the first screen. */
+  @media (max-width: 400px) {
+    .hero__field-in { padding-block: var(--space-lg) var(--space-xl); gap: var(--space-md); }
+    .hero__title { font-size: 1.875rem; }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+// «Скільки коштує прийом»: the only large figure of the page (250 грн, the entry price), then the two published
+// price lists and an honest column for what is priced after a consultation. Prices: W-F003, W-F004.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, pricesBody, pricesDental, type PriceRow } from "../data/clinic";
+
+const tables: { id: string; title: string; rows: PriceRow[] }[] = [
+  { id: "price-dental", title: "Стоматологія, терапія", rows: pricesDental },
+  { id: "price-body", title: "Косметологія тіла", rows: pricesBody },
+];
+---
+<Section id="tsiny" class="prices" rec="W-R009,MA-R005">
+  <div class="container">
+    <div class="prices__top">
+      <h2 class="prices__title">Скільки коштує прийом</h2>
+      <p class="prices__entry">
+        <span class="prices__figure nums">250&nbsp;грн</span>
+        <span class="prices__caption">первинна консультація стоматолога</span>
+      </p>
+    </div>
+    <div class="prices__grid">
+      {tables.map((t) => (
+        <div class="plist">
+          <h3 class="plist__title" id={t.id}>{t.title}</h3>
+          <table class="plist__table" aria-labelledby={t.id}>
+            <thead>
+              <tr><th scope="col">Послуга</th><th scope="col" class="num">Ціна, грн</th></tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r, i) => (
+                <tr data-reveal style={`--reveal-delay:${i * 40}ms`}>
+                  <td>{r.service}</td>
+                  <td class="num nums">{r.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <div class="plist plist--after">
+        <h3 class="plist__title">Після консультації</h3>
+        <p>Дентальна імплантація, косметологія обличчя і щелепно-лицева хірургія: вартість лікар називає після огляду, бо план лікування в кожного свій.</p>
+        <a class="btn btn--outline" href={`tel:${mainPhone.tel}`} data-rec="W-R002,SEO-R009">Уточнити вартість</a>
+        <FutureLink note="Розділ у розробці">Повний прайс клініки</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.prices) { background: var(--color-well); padding-block: var(--space-3xl); }
+  .prices__top { display: grid; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+  .prices__title { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; max-width: 14ch; }
+  .prices__entry { display: grid; gap: var(--space-xs); }
+  .prices__figure { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-number); line-height: 1; letter-spacing: -0.02em; color: var(--color-field); white-space: nowrap; }
+  .prices__caption { color: var(--color-ink-2); }
+  .prices__grid { display: grid; gap: var(--space-2xl); }
+  .plist { display: grid; gap: var(--space-md); align-content: start; }
+  .plist__title { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: var(--text-title); line-height: 1.2; }
+  .plist__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  .plist__table th { text-align: left; font-weight: var(--weight-regular); font-size: var(--text-caption); color: var(--color-ink-2); padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+  .plist__table td { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); vertical-align: baseline; }
+  .plist__table td:first-child { padding-right: var(--space-md); }
+  .plist__table .num { text-align: right; white-space: nowrap; }
+  .plist__table td.num { font-weight: var(--weight-strong); }
+  .plist--after { gap: var(--space-lg); }
+  .plist--after p { color: var(--color-ink-2); max-width: 40ch; }
+  .plist--after .btn { justify-self: start; }
+  @media (max-width: 767px) {
+    .prices__grid { --reveal-rise: 0px; }
+  }
+  @media (min-width: 768px) {
+    .prices__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gutter) * 2); }
+    .plist--after { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .plist--after .plist__title, .plist--after p { grid-column: 1; }
+    .plist--after .btn { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  @media (min-width: 1024px) {
+    .prices__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: end; }
+    .prices__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: calc(var(--gutter) * 2); }
+    .plist--after { grid-column: auto; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .plist--after .plist__title, .plist--after p, .plist--after .btn { grid-column: auto; grid-row: auto; }
+  }
+</style>
