@@ -124,7 +124,7 @@ export const leadDoctor = {
     { value: "8", unit: "", label: "патентів на винахід" },
     { value: "2007", unit: "з", label: "3D-планування операцій і імплантації в Simplant" },
   ],
-  photo: { base: "/img/logvynenko", widths: [400, 640, 800] },
+  photo: { base: "img/logvynenko", widths: [400, 640, 800] },
 };
 
 export const doctors: Doctor[] = [
@@ -134,7 +134,7 @@ export const doctors: Doctor[] = [
     short: SH,
     role: "Головний лікар, стоматолог-терапевт",
     direction: "Стоматологія",
-    photo: { base: "/img/sheludko-khymynets", widths: [320, 480] },
+    photo: { base: "img/sheludko-khymynets", widths: [320, 480] },
   },
   {
     slug: "kuznetsova",
@@ -142,7 +142,7 @@ export const doctors: Doctor[] = [
     short: K,
     role: "Стоматолог-терапевт, ін’єкційна косметологія",
     direction: "Стоматологія і косметологія",
-    photo: { base: "/img/kuznetsova", widths: [320, 480, 640] },
+    photo: { base: "img/kuznetsova", widths: [320, 480, 640] },
   },
   {
     slug: "ivzhenko",
@@ -150,7 +150,7 @@ export const doctors: Doctor[] = [
     short: I,
     role: "Стоматолог-ортодонт, Invisalign і Incognito з 2015 р.",
     direction: "Стоматологія",
-    photo: { base: "/img/ivzhenko", widths: [320, 480, 640] },
+    photo: { base: "img/ivzhenko", widths: [320, 480, 640] },
   },
   {
     slug: "zhuravel",
@@ -158,7 +158,7 @@ export const doctors: Doctor[] = [
     short: Z,
     role: "Косметолог-дерматолог",
     direction: "Косметологія",
-    photo: { base: "/img/zhuravel", widths: [320, 480, 640] },
+    photo: { base: "img/zhuravel", widths: [320, 480, 640] },
   },
 ];
 
